@@ -294,7 +294,8 @@
   const estimateValue = document.getElementById("estimateValue");
   const formFeedback = document.getElementById("formFeedback");
   const DEVIS_RECIPIENT_EMAIL = "aidconsbtp@gmail.com";
-  const DEVIS_ENDPOINT = `https://formsubmit.co/ajax/${DEVIS_RECIPIENT_EMAIL}`;
+  const WEB3FORMS_ACCESS_KEY = "651db2f5-1352-49be-b68d-ccbf113b334a";
+  const DEVIS_ENDPOINT = "https://api.web3forms.com/submit";
 
   const priceMatrix = {
     "2d": {
@@ -464,15 +465,6 @@
         notes
       });
 
-      if (window.location.protocol === "file:") {
-        setFormFeedback(
-          "is-error",
-          "L'envoi automatique nécessite un site hébergé (HTTP/HTTPS). Cliquez ci-dessous pour envoyer votre devis par e-mail :",
-          mailtoUrl
-        );
-        return;
-      }
-
       const originalBtnText = submitBtn ? submitBtn.textContent : "";
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -488,32 +480,21 @@
             Accept: "application/json"
           },
           body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `Nouvelle demande de devis (${modeLabel} — ${levelLabel}) - ${name}`,
+            from_name: "AIDcons — Demande de devis",
+            name,
+            email,
             Prestation: modeLabel,
             "Nombre de niveaux": levelLabel,
             Tarification: estimateLabel,
-            "Nom complet": name,
-            email,
-            "Détails du projet": notes || "Non précisé",
-            _subject: `Nouvelle demande de devis (${modeLabel} — ${levelLabel}) - ${name}`,
-            _replyto: email,
-            _url: window.location.href,
-            _template: "table",
-            _captcha: "false"
+            "Détails du projet": notes || "Non précisé"
           })
         });
 
         const data = await response.json().catch(() => ({}));
-        const messageText = typeof data.message === "string" ? data.message : "";
-        if (/activat/i.test(messageText)) {
-          setFormFeedback(
-            "is-error",
-            `Activation requise : FormSubmit vient d'envoyer un lien de confirmation à ${DEVIS_RECIPIENT_EMAIL} (vérifiez aussi les spams). Cliquez dessus puis renvoyez le formulaire.`
-          );
-          return;
-        }
-
-        if (!response.ok || data.success === false || data.success === "false") {
-          throw new Error(messageText || "Erreur lors de l'envoi du formulaire.");
+        if (!response.ok || data.success !== true) {
+          throw new Error(data.message || "Erreur lors de l'envoi du formulaire.");
         }
 
         setFormFeedback(
