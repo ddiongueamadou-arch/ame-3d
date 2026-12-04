@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIDcons — Dessinateur &amp; Projecteur Architectural 2D &amp; 3D</title>
+  <meta name="description"
+    content="AIDcons — Dessinateur et projecteur de plans architecturaux en 2D et 3D. Permis de construire, plans techniques et rendus photoréalistes pour projets Plain-pied, R+1, R+2, R+3 et R+4.">
+  <link rel="icon" type="image/png" href="assets/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="AIDcons - Accueil">
+        <span class="brand-mark">
+          <img src="assets/logo-mark.png" alt="Emblème AIDcons" width="46" height="46">
+        </span>
+        <span class="brand-text">
+          <strong class="brand-wordmark">AID<span>cons</span></strong>
+          <small>Étude · Conception · Réalisation</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="#comment-ca-marche" class="nav-link">Comment ça marche</a></li>
+          <li><a href="#tarifs" class="nav-link">Tarifs 2D &amp; 3D</a></li>
+          <li><a href="#temoignages" class="nav-link">Témoignages</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-open-modal="devis">
+          Demander un devis
+        </button>
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false"
+          aria-controls="mobileDrawer" aria-label="Ouvrir le menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <nav aria-label="Navigation mobile">
+        <ul class="mobile-nav-list">
+          <li><a href="#comment-ca-marche" class="mobile-nav-link">Comment ça marche</a></li>
+          <li><a href="#tarifs" class="mobile-nav-link">Tarifs 2D &amp; 3D</a></li>
+          <li><a href="#temoignages" class="mobile-nav-link">Témoignages</a></li>
+          <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        </ul>
+        <button type="button" class="btn btn-primary btn-full" data-open-modal="devis">
+          Demander un devis gratuit
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-container">
+        <div class="hero-content" data-reveal>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Dessinateur &amp; Projecteur Architectural • 2D &amp; 3D
+          </div>
+          <h1 id="hero-title" class="hero-title">
+            Donnez vie à vos projets avec des plans <em>2D précis</em> et des rendus <em>3D immersifs</em>.
+          </h1>
+          <p class="hero-subtitle">
+            De l'esquisse au dossier de permis de construire, nous concevons vos plans techniques cotés et modélisations
+            3D photoréalistes pour maisons individuelles, villas R+1, R+2 et immeubles collectifs.
+          </p>
+
+          <div class="hero-cta-group">
+            <button type="button" class="btn btn-primary btn-lg" data-open-modal="devis">
+              <span>Demander un devis gratuit</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <a href="#tarifs" class="btn btn-outline btn-lg">
+              Voir les tarifs par niveau
+            </a>
+          </div>
+
+          <div class="hero-metrics" aria-label="Chiffres clés">
+            <div class="metric-item">
+              <strong>+240</strong>
+              <span>Projets modélisés</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong>48h – 7j</strong>
+              <span>Délai de livraison</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong>100%</strong>
+              <span>Conformes Permis &amp; DTU</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 2D / 3D Showcase -->
+        <div class="hero-showcase" data-reveal>
+          <div class="showcase-card">
+            <div class="showcase-toolbar">
+              <div class="showcase-label">
+                <span class="status-pulse" aria-hidden="true"></span>
+                <span>Projet Villa Horizon • R+1 (185 m²)</span>
+              </div>
+              <div class="view-switcher" role="tablist" aria-label="Aperçu 3D ou Plan 2D">
+                <button type="button" class="view-btn active" role="tab" aria-selected="true" data-view="3d">
+                  Rendu 3D
+                </button>
+                <button type="button" class="view-btn" role="tab" aria-selected="false" data-view="2d">
+                  Plan 2D
+                </button>
+              </div>
+            </div>
+
+            <div class="showcase-viewport" id="showcaseViewport" data-active-view="3d">
+              <!-- 3D View -->
+              <div class="view-layer view-3d active">
+                <img src="assets/hero-villa.jpg"
+                  alt="Rendu architectural 3D d'une villa contemporaine R+1 en pierre beige et bois noyer"
+                  class="hero-image" id="heroImg">
+                <div class="floating-spec spec-top">
+                  <small>Modélisation</small>
+                  <strong>3D Photoréaliste 4K</strong>
+                </div>
+                <div class="floating-spec spec-bottom">
+                  <small>Structure</small>
+                  <strong>R+1 • Travertin &amp; Noyer</strong>
+                </div>
+              </div>
+
+              <!-- 2D Architectural Blueprint View -->
+              <div class="view-layer view-2d" aria-hidden="true">
+                <svg class="blueprint-svg" viewBox="0 0 560 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Technical Grid -->
+                  <defs>
+                    <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#C8B69E" stroke-width="0.5"
+                        stroke-opacity="0.45" />
+                    </pattern>
+                    <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+                      <rect width="100" height="100" fill="url(#smallGrid)" />
+                      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#B09878" stroke-width="0.9"
+                        stroke-opacity="0.6" />
+                    </pattern>
+                  </defs>
+                  <rect width="560" height="420" fill="#F4EDE2" />
+                  <rect width="560" height="420" fill="url(#grid)" />
+
+                  <!-- Dimension Lines Top & Left -->
+                  <line x1="70" y1="45" x2="490" y2="45" stroke="#8C5535" stroke-width="1" />
+                  <line x1="70" y1="38" x2="70" y2="52" stroke="#8C5535" stroke-width="1" />
+                  <line x1="490" y1="38" x2="490" y2="52" stroke="#8C5535" stroke-width="1" />
+                  <rect x="242" y="34" width="76" height="20" rx="3" fill="#F4EDE2" />
+                  <text x="280" y="48" text-anchor="middle" fill="#6D4026" font-size="11"
+                    font-family="Plus Jakarta Sans, sans-serif" font-weight="600">14.80 m</text>
+
+                  <line x1="42" y1="75" x2="42" y2="355" stroke="#8C5535" stroke-width="1" />
+                  <line x1="35" y1="75" x2="49" y2="75" stroke="#8C5535" stroke-width="1" />
+                  <line x1="35" y1="355" x2="49" y2="355" stroke="#8C5535" stroke-width="1" />
+                  <rect x="20" y="203" width="44" height="22" rx="3" fill="#F4EDE2" />
+                  <text x="42" y="218" text-anchor="middle" fill="#6D4026" font-size="11"
+                    font-family="Plus Jakarta Sans, sans-serif" font-weight="600">9.60 m</text>
+
+                  <!-- Outer Walls -->
+                  <rect x="70" y="75" width="420" height="280" fill="#FCF9F4" stroke="#3B281E" stroke-width="5" />
+                  <!-- Terrace Extension -->
+                  <rect x="230" y="275" width="260" height="80" fill="#EFE5D6" stroke="#3B281E" stroke-width="1.5"
+                    stroke-dasharray="5 4" />
+                  <text x="360" y="320" text-anchor="middle" fill="#6D5748" font-size="11"
+                    font-family="Plus Jakarta Sans, sans-serif" font-weight="600">TERRASSE BOIS — 32 m²</text>
+
+                  <!-- Interior Partition Walls -->
+                  <line x1="230" y1="75" x2="230" y2="355" stroke="#3B281E" stroke-width="3" />
+                  <line x1="70" y1="205" x2="230" y2="205" stroke="#3B281E" stroke-width="2.5" />
+                  <line x1="350" y1="75" x2="350" y2="275" stroke="#3B281E" stroke-width="2.5" />
+                  <line x1="230" y1="175" x2="350" y2="175" stroke="#3B281E" stroke-width="2" />
+
+                  <!-- Door Arcs -->
+                  <path d="M 230 130 A 26 26 0 0 1 256 156" stroke="#8C5535" stroke-width="1.2"
+                    stroke-dasharray="3 2" />
+                  <line x1="230" y1="130" x2="230" y2="156" stroke="#3B281E" stroke-width="1.5" />
+                  <path d="M 140 205 A 26 26 0 0 0 166 179" stroke="#8C5535" stroke-width="1.2"
+                    stroke-dasharray="3 2" />
+                  <line x1="140" y1="205" x2="140" y2="179" stroke="#3B281E" stroke-width="1.5" />
+
+                  <!-- Windows (Glazing Lines) -->
+                  <line x1="115" y1="75" x2="185" y2="75" stroke="#A46B43" stroke-width="6" />
+                  <line x1="275" y1="75" x2="440" y2="75" stroke="#A46B43" stroke-width="6" />
+                  <line x1="70" y1="110" x2="70" y2="170" stroke="#A46B43" stroke-width="6" />
+                  <line x1="70" y1="245" x2="70" y2="315" stroke="#A46B43" stroke-width="6" />
+
+                  <!-- Staircase to R+1 -->
+                  <g stroke="#5A4234" stroke-width="1.2">
+                    <rect x="242" y="88" width="96" height="44" fill="#F5EDE1" />
+                    <line x1="254" y1="88" x2="254" y2="132" />
+                    <line x1="266" y1="88" x2="266" y2="132" />
+                    <line x1="278" y1="88" x2="278" y2="132" />
+                    <line x1="290" y1="88" x2="290" y2="132" />
+                    <line x1="302" y1="88" x2="302" y2="132" />
+                    <line x1="314" y1="88" x2="314" y2="132" />
+                    <line x1="326" y1="88" x2="326" y2="132" />
+                    <path d="M 248 110 H 330 M 324 105 L 330 110 L 324 115" stroke="#8C5535" stroke-width="1.4" />
+                  </g>
+
+                  <!-- Room Labels -->
+                  <text x="150" y="138" text-anchor="middle" fill="#3B281E" font-size="11"
+                    font-family="Plus Jakarta Sans, sans-serif" font-weight="700">SUITE PARENTALE</text>
+                  <text x="150" y="153" text-anchor="middle" fill="#7D6250" font-size="10"
+                    font-family="Plus Jakarta Sans, sans-serif">24.5 m²</text>
+
+                  <text x="150" y="275" text-anchor="middle" fill="#3B281E" font-size="11"
+                    font-family="Plus Jakarta Sans, sans-serif" font-weight="700">BUREAU / CHAMBRE</text>
+                  <text x="150" y="290" text-anchor="middle" fill="#7D6250" font-size="10"
+                    font-family="Plus Jakarta Sans, sans-serif">18.0 m²</text>
+
+                  <text x="290" y="224" text-anchor="middle" fill="#3B281E" font-size="11"
+                    font-family="Plus Jakarta Sans, sans-serif" font-weight="700">CUISINE</text>
+                  <text x="290" y="239" text-anchor="middle" fill="#7D6250" font-size="10"
+                    font-family="Plus Jakarta Sans, sans-serif">21.0 m²</text>
+
+                  <text x="420" y="172" text-anchor="middle" fill="#3B281E" font-size="12"
+                    font-family="Plus Jakarta Sans, sans-serif" font-weight="700">SÉJOUR DOUBLE</text>
+                  <text x="420" y="188" text-anchor="middle" fill="#7D6250" font-size="10"
+                    font-family="Plus Jakarta Sans, sans-serif">46.5 m²</text>
+
+                  <!-- North Compass -->
+                  <g transform="translate(505, 368)">
+                    <circle cx="0" cy="0" r="18" stroke="#8C5535" stroke-width="1.2" fill="#FCF9F4" />
+                    <path d="M0 -12L4 4L0 1L-4 4L0 -12Z" fill="#8C5535" />
+                    <text x="0" y="-15" text-anchor="middle" fill="#3B281E" font-size="8" font-weight="700">N</text>
+                  </g>
+
+                  <!-- Scale Cartouche -->
+                  <rect x="70" y="370" width="228" height="32" rx="3" fill="#FCF9F4" stroke="#B09878"
+                    stroke-width="1" />
+                  <text x="82" y="384" fill="#3B281E" font-size="9.5" font-family="Plus Jakarta Sans, sans-serif"
+                    font-weight="700">AIDcons • PLAN RDC — ÉCHELLE 1:100</text>
+                  <text x="82" y="396" fill="#7D6250" font-size="8.5" font-family="Plus Jakarta Sans, sans-serif">DWG /
+                    PDF • COTATIONS INTÉRIEURES</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Identité du Bureau d'Études (Emplacement idéal du logo officiel) -->
+    <section class="section-studio-signature" aria-labelledby="studio-signature-title">
+      <div class="container">
+        <div class="studio-signature-card" data-reveal>
+          <div class="studio-logo-plaque">
+            <span class="plaque-corner tl" aria-hidden="true"></span>
+            <span class="plaque-corner tr" aria-hidden="true"></span>
+            <span class="plaque-corner bl" aria-hidden="true"></span>
+            <span class="plaque-corner br" aria-hidden="true"></span>
+            <img src="assets/logo-aidcons.png"
+              alt="Logo officiel AIDcons — Étude, Conception, Réalisation"
+              class="studio-official-logo" width="240" height="294">
+          </div>
+
+          <div class="studio-pillars-content">
+            <div class="studio-pillars-head">
+              <span class="section-tag">Bureau d'Études &amp; Visualisation</span>
+              <h2 id="studio-signature-title" class="studio-pillars-title">
+                Une signature architecturale complète, de l'esquisse au chantier.
+              </h2>
+              <p class="studio-pillars-desc">
+                Basé à Dakar et actif à distance, <strong>AIDcons</strong> accompagne particuliers, architectes et
+                promoteurs sur l'ensemble du cycle de conception technique et de mise en valeur 3D.
+              </p>
+            </div>
+
+            <div class="pillars-grid">
+              <div class="pillar-item">
+                <span class="pillar-index">01</span>
+                <div>
+                  <h3>Étude</h3>
+                  <p>Analyse du terrain, faisabilité réglementaire et relevés cotés.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-index">02</span>
+                <div>
+                  <h3>Conception</h3>
+                  <p>Plans 2D AutoCAD / Revit &amp; maquettes 3D photoréalistes 4K.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-index">03</span>
+                <div>
+                  <h3>Réalisation</h3>
+                  <p>Dossiers permis de construire, plans d'exécution &amp; suivi visuel.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="studio-tools-strip" aria-label="Logiciels maîtrisés">
+              <span>AutoCAD 2D</span>
+              <span>Revit BIM</span>
+              <span>SketchUp Pro</span>
+              <span>Lumion &amp; V-Ray 4K</span>
+              <span>Normes Permis &amp; DTU</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Comment ça marche (3 étapes avec icônes) -->
+    <section class="section section-process" id="comment-ca-marche" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-tag">Méthodologie</span>
+          <h2 id="process-title" class="section-title">Comment ça marche en 3 étapes</h2>
+          <p class="section-subtitle">
+            Un processus fluide, transparent et collaboratif pour transformer vos idées en dossiers techniques fiables
+            et rendus 3D réalistes.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <!-- Step 1 -->
+          <article class="process-card" data-reveal>
+            <div class="process-top">
+              <span class="step-number">01</span>
+              <div class="process-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 26L26 6M26 6H18M26 6V14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" opacity="0.3" />
+                  <rect x="5" y="7" width="22" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M5 13H27M11 7V10M16 7V11M21 7V10" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" />
+                  <path d="M10 19H17M10 22H14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+            <h3>Brief &amp; Relevé des besoins</h3>
+            <p>
+              Partagez vos croquis, plans existants, relevés de terrain ou inspirations. Nous analysons les contraintes
+              réglementaires (PLU), les surfaces et le nombre de niveaux souhaités.
+            </p>
+            <ul class="process-list">
+              <li>Analyse de faisabilité &amp; cotes</li>
+              <li>Devis fixe sous 24 heures</li>
+            </ul>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="process-card" data-reveal>
+            <div class="process-top">
+              <span class="step-number">02</span>
+              <div class="process-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M16 4L27 10.5V21.5L16 28L5 21.5V10.5L16 4Z" stroke="currentColor" stroke-width="1.8"
+                    stroke-linejoin="round" />
+                  <path d="M5 10.5L16 17L27 10.5M16 17V28" stroke="currentColor" stroke-width="1.8"
+                    stroke-linejoin="round" />
+                  <circle cx="16" cy="17" r="2.2" fill="currentColor" />
+                </svg>
+              </div>
+            </div>
+            <h3>Dessin 2D &amp; Modélisation 3D</h3>
+            <p>
+              Conception de vos plans cotés (niveaux, coupes, façades) et construction de la maquette 3D avec matériaux,
+              menuiseries et éclairages. Des points d'étape permettent d'ajuster chaque détail.
+            </p>
+            <ul class="process-list">
+              <li>Allers-retours &amp; ajustements inclus</li>
+              <li>Aperçus intermédiaires en haute définition</li>
+            </ul>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="process-card" data-reveal>
+            <div class="process-top">
+              <span class="step-number">03</span>
+              <div class="process-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M7 6.5C7 5.11929 8.11929 4 9.5 4H19L25 10V25.5C25 26.8807 23.8807 28 22.5 28H9.5C8.11929 28 7 26.8807 7 25.5V6.5Z"
+                    stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  <path d="M19 4V10H25" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  <path d="M11.5 18.5L14.5 21.5L21 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <h3>Livraison &amp; Fichiers exploitables</h3>
+            <p>
+              Recevez votre dossier final complet et vérifié : fichiers vectoriels 2D prêts pour le dépôt de permis ou
+              le chantier, ainsi que vos rendus 3D 4K prêts à présenter.
+            </p>
+            <ul class="process-list">
+              <li>Formats DWG, PDF, DXF &amp; PNG 4K</li>
+              <li>Support technique après livraison</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Tarifs 2D et 3D en fonction des niveaux (Plain-pied, R+1, R+2, R+3+) -->
+    <section class="section section-pricing" id="tarifs" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-tag">Tarification transparente</span>
+          <h2 id="pricing-title" class="section-title">Tarifs 2D &amp; 3D selon les niveaux</h2>
+          <p class="section-subtitle">
+            Choisissez votre type de prestation (Plans techniques 2D, Modélisation 3D ou Pack complet) et consultez nos
+            forfaits adaptés à la hauteur de votre bâtiment.
+          </p>
+        </div>
+
+        <!-- Interactive Mode Tabs -->
+        <div class="pricing-controls" data-reveal>
+          <div class="segmented-control" role="tablist" aria-label="Sélectionner le type de prestation">
+            <button type="button" class="segment-btn active" role="tab" aria-selected="true" data-mode="2d">
+              Plans 2D
+            </button>
+            <button type="button" class="segment-btn" role="tab" aria-selected="false" data-mode="3d">
+              Modélisation &amp; Rendus 3D
+            </button>
+            <button type="button" class="segment-btn" role="tab" aria-selected="false" data-mode="pack">
+              Pack 2D + 3D <span class="discount-pill">-12%</span>
+            </button>
+          </div>
+          <p class="pricing-mode-note" id="pricingModeNote">
+            Affichage des forfaits <strong>Plans Techniques 2D</strong> (DWG + PDF prêts pour permis &amp; exécution).
+          </p>
+        </div>
+
+        <!-- Pricing Cards Grid (5 levels: Plain-pied, R+1, R+2, R+3, R+4) -->
+        <div class="pricing-grid" id="pricingGrid">
+          <!-- Card 1: Plain-pied (RDC) -->
+          <article class="pricing-card" data-level="RDC (Plain-pied)" data-reveal>
+            <div class="pricing-card-head">
+              <span class="level-badge">Niveau 0</span>
+              <h3>Plain-pied (RDC)</h3>
+              <p class="surface-hint">Jusqu'à 120 m² de surface plancher</p>
+            </div>
+            <div class="pricing-amount">
+              <span class="price-prefix">Tarification</span>
+              <strong class="price-value" data-price-2d="Sur devis" data-price-3d="Sur devis"
+                data-price-pack="Sur devis (-12%)">Sur devis</strong>
+              <span class="price-tax">En FCFA selon surface • 48h–72h</span>
+            </div>
+            <ul class="pricing-features" data-features-target="rdc">
+              <!-- Populated dynamically via JS for 2D / 3D / Pack, with 2D initial fallback -->
+              <li>Plan de masse &amp; plan RDC coté</li>
+              <li>2 coupes longitudinales/transversales</li>
+              <li>4 élévations de façades</li>
+              <li>2 séries de modifications incluses</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full choose-plan-btn" data-level="RDC (Plain-pied)">
+              Choisir RDC
+            </button>
+          </article>
+
+          <!-- Card 2: R+1 (Popular) -->
+          <article class="pricing-card is-featured" data-level="R+1" data-reveal>
+            <div class="featured-ribbon">Le plus demandé</div>
+            <div class="pricing-card-head">
+              <span class="level-badge">1 Étage</span>
+              <h3>Projet R+1</h3>
+              <p class="surface-hint">Villa ou maison à étage (jusqu'à 220 m²)</p>
+            </div>
+            <div class="pricing-amount">
+              <span class="price-prefix">Tarification</span>
+              <strong class="price-value" data-price-2d="Sur devis" data-price-3d="Sur devis"
+                data-price-pack="Sur devis (-12%)">Sur devis</strong>
+              <span class="price-tax">En FCFA selon surface • 4 à 5 jours</span>
+            </div>
+            <ul class="pricing-features" data-features-target="r1">
+              <li>Plans détaillés RDC + Étage R+1 + Toiture</li>
+              <li>Coupes techniques &amp; escalier normalisé</li>
+              <li>4 façades cotées + insertion PLU</li>
+              <li>3 séries de modifications incluses</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-full choose-plan-btn" data-level="R+1">
+              Choisir R+1
+            </button>
+          </article>
+
+          <!-- Card 3: R+2 -->
+          <article class="pricing-card" data-level="R+2" data-reveal>
+            <div class="pricing-card-head">
+              <span class="level-badge">2 Étages</span>
+              <h3>Projet R+2</h3>
+              <p class="surface-hint">Grande villa ou petit collectif (jusqu'à 350 m²)</p>
+            </div>
+            <div class="pricing-amount">
+              <span class="price-prefix">Tarification</span>
+              <strong class="price-value" data-price-2d="Sur devis" data-price-3d="Sur devis"
+                data-price-pack="Sur devis (-12%)">Sur devis</strong>
+              <span class="price-tax">En FCFA selon surface • 5 à 7 jours</span>
+            </div>
+            <ul class="pricing-features" data-features-target="r2">
+              <li>Plans complets RDC, R+1, R+2 &amp; Terrasses</li>
+              <li>Coupes d'ensemble &amp; détails techniques</li>
+              <li>Tableau des surfaces &amp; menuiseries</li>
+              <li>Accompagnement dédié jusqu'au dépôt</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full choose-plan-btn" data-level="R+2">
+              Choisir R+2
+            </button>
+          </article>
+
+          <!-- Card 4: R+3 -->
+          <article class="pricing-card" data-level="R+3" data-reveal>
+            <div class="pricing-card-head">
+              <span class="level-badge">3 Étages</span>
+              <h3>Projet R+3</h3>
+              <p class="surface-hint">Immeuble résidentiel ou mixte (350–500 m²)</p>
+            </div>
+            <div class="pricing-amount">
+              <span class="price-prefix">Tarification</span>
+              <strong class="price-value" data-price-2d="Sur devis" data-price-3d="Sur devis"
+                data-price-pack="Sur devis (-12%)">Sur devis</strong>
+              <span class="price-tax">En FCFA selon surface • 7 à 9 jours</span>
+            </div>
+            <ul class="pricing-features" data-features-target="r3">
+              <li>Plans multi-niveaux RDC à R+3</li>
+              <li>Conformité PMR, sécurité &amp; gaines</li>
+              <li>Coupes techniques &amp; carnets de détails</li>
+              <li>3 séries de modifications incluses</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full choose-plan-btn" data-level="R+3">
+              Choisir R+3
+            </button>
+          </article>
+
+          <!-- Card 5: R+4 -->
+          <article class="pricing-card" data-level="R+4" data-reveal>
+            <div class="pricing-card-head">
+              <span class="level-badge">4 Étages</span>
+              <h3>Projet R+4</h3>
+              <p class="surface-hint">Grand immeuble ou bureaux (+500 m²)</p>
+            </div>
+            <div class="pricing-amount">
+              <span class="price-prefix">Tarification</span>
+              <strong class="price-value" data-price-2d="Sur devis" data-price-3d="Sur devis"
+                data-price-pack="Sur devis (-12%)">Sur devis</strong>
+              <span class="price-tax">En FCFA selon surface • 9 à 12 jours</span>
+            </div>
+            <ul class="pricing-features" data-features-target="r4">
+              <li>Plans complets RDC à R+4 + terrasse</li>
+              <li>Plans d'exécution &amp; lots techniques</li>
+              <li>Tableau général des surfaces &amp; lots</li>
+              <li>Révisions illimitées en phase projet</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full choose-plan-btn" data-level="R+4">
+              Choisir R+4
+            </button>
+          </article>
+        </div>
+
+        <!-- Side-by-side 2D vs 3D Matrix Table for immediate clarity -->
+        <div class="pricing-matrix-wrap" data-reveal>
+          <div class="matrix-header">
+            <h3>Grille comparative directe : Formules 2D et 3D par niveau</h3>
+            <span>Tous nos tarifs sont établis en FCFA sur devis personnalisé selon la surface et la complexité du
+              projet.</span>
+          </div>
+          <div class="table-responsive">
+            <table class="pricing-table">
+              <thead>
+                <tr>
+                  <th>Niveau du bâtiment</th>
+                  <th>Surface indicative</th>
+                  <th>Tarif Plans 2D</th>
+                  <th>Tarif Rendus 3D</th>
+                  <th>Pack 2D + 3D</th>
+                  <th>Délai moyen</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Plain-pied (RDC)</strong></td>
+                  <td>Jusqu'à 120 m²</td>
+                  <td class="cell-price">Sur devis</td>
+                  <td class="cell-price">Sur devis</td>
+                  <td class="cell-pack">Sur devis (-12%)</td>
+                  <td>48h – 72h</td>
+                </tr>
+                <tr class="row-highlight">
+                  <td><strong>R+1</strong> <span class="table-tag">Populaire</span></td>
+                  <td>120 – 220 m²</td>
+                  <td class="cell-price">Sur devis</td>
+                  <td class="cell-price">Sur devis</td>
+                  <td class="cell-pack">Sur devis (-12%)</td>
+                  <td>4 – 5 jours</td>
+                </tr>
+                <tr>
+                  <td><strong>R+2</strong></td>
+                  <td>220 – 350 m²</td>
+                  <td class="cell-price">Sur devis</td>
+                  <td class="cell-price">Sur devis</td>
+                  <td class="cell-pack">Sur devis (-12%)</td>
+                  <td>5 – 7 jours</td>
+                </tr>
+                <tr>
+                  <td><strong>R+3</strong></td>
+                  <td>350 – 500 m²</td>
+                  <td class="cell-price">Sur devis</td>
+                  <td class="cell-price">Sur devis</td>
+                  <td class="cell-pack">Sur devis (-12%)</td>
+                  <td>7 – 9 jours</td>
+                </tr>
+                <tr>
+                  <td><strong>R+4</strong></td>
+                  <td>+500 m² / Immeuble</td>
+                  <td class="cell-price">Sur devis</td>
+                  <td class="cell-price">Sur devis</td>
+                  <td class="cell-pack">Sur devis (-12%)</td>
+                  <td>9 – 12 jours</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Témoignages (5 avis clients) -->
+    <section class="section section-testimonials" id="temoignages" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="testimonials-top" data-reveal>
+          <div class="section-header align-left">
+            <span class="section-tag">Témoignages clients</span>
+            <h2 id="testimonials-title" class="section-title">Ils nous confient leurs plans</h2>
+            <p class="section-subtitle">
+              Architectes, promoteurs et particuliers témoignent de la précision de nos plans 2D et du réalisme de nos
+              projections 3D.
+            </p>
+          </div>
+          <div class="rating-summary" aria-label="Note moyenne 4,9 sur 5 basée sur 5 avis">
+            <div class="rating-score">4,9<span>/5</span></div>
+            <div class="rating-meta">
+              <div class="stars" aria-hidden="true">★★★★★</div>
+              <p>Moyenne sur nos <strong>5 derniers avis</strong> vérifiés</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Client Reviews Grid -->
+        <div class="testimonials-grid" id="testimonialsGrid">
+          <!-- Avis 1 -->
+          <article class="testimonial-card" data-reveal>
+            <div class="testimonial-head">
+              <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+              <span class="project-chip">Immeuble R+2 • 2D &amp; 3D</span>
+            </div>
+            <blockquote>
+              « Une rigueur technique irréprochable sur les plans DWG de notre petit collectif R+2. Les cotations et les
+              coupes étaient immédiatement exploitables par notre bureau d'études et les rendus 3D ont convaincu la
+              mairie dès le premier passage. »
+            </blockquote>
+            <footer class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">CD</div>
+              <div>
+                <strong>Cheikh Tidiane Diop</strong>
+                <span>Architecte DEIAU • Dakar</span>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Avis 2 -->
+          <article class="testimonial-card" data-reveal>
+            <div class="testimonial-head">
+              <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+              <span class="project-chip">Villa R+1 • Pack 2D + 3D</span>
+            </div>
+            <blockquote>
+              « Nous avions du mal à imaginer les volumes de notre maison R+1 à partir d'un simple croquis. Grâce à la
+              modélisation 3D et aux vues intérieures, nous avons optimisé la lumière du salon avant même de couler les
+              fondations. »
+            </blockquote>
+            <footer class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">AN</div>
+              <div>
+                <strong>Aminata Ndiaye</strong>
+                <span>Maître d'ouvrage particulier • Almadies, Dakar</span>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Avis 3 -->
+          <article class="testimonial-card" data-reveal>
+            <div class="testimonial-head">
+              <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+              <span class="project-chip">Résidence R+3 • Rendus 3D</span>
+            </div>
+            <blockquote>
+              « Délais tenus au jour près pour notre programme immobilier R+3 de 12 logements. Les perspectives 3D
+              jour/nuit nous ont permis de pré-commercialiser 70 % des lots en moins de six semaines. »
+            </blockquote>
+            <footer class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">MF</div>
+              <div>
+                <strong>Mamadou Lamine Fall</strong>
+                <span>Promoteur immobilier • Diamniadio</span>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Avis 4 -->
+          <article class="testimonial-card testimonial-wide" data-reveal>
+            <div class="testimonial-head">
+              <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+              <span class="project-chip">Surélévation R+1 • Plans 2D</span>
+            </div>
+            <blockquote>
+              « Réactivité exceptionnelle ! Après un simple envoi de nos mesures et photos, nous avons reçu des plans 2D
+              complets pour notre surélévation R+1 en quatre jours. Le dossier de déclaration préalable a été accepté
+              sans aucune demande de pièce complémentaire. »
+            </blockquote>
+            <footer class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">FS</div>
+              <div>
+                <strong>Fatou &amp; Ousmane Sarr</strong>
+                <span>Particuliers • Saly, Mbour</span>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Avis 5 -->
+          <article class="testimonial-card testimonial-wide" data-reveal>
+            <div class="testimonial-head">
+              <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+              <span class="project-chip">Bâtiment Plain-pied • Exécution 2D</span>
+            </div>
+            <blockquote>
+              « En tant que conducteur de travaux, la clarté des calques et la précision des réservations sur les plans
+              2D font toute la différence sur le chantier. Je recommande AIDcons les yeux fermés à mes clients. »
+            </blockquote>
+            <footer class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">IG</div>
+              <div>
+                <strong>Ibrahima Gueye</strong>
+                <span>Conducteur de travaux • Thiès</span>
+              </div>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Mobile Testimonial Carousel Dots (visible on mobile) -->
+        <div class="testimonial-mobile-controls" aria-label="Navigation des témoignages sur mobile">
+          <button type="button" class="carousel-btn" id="prevReviewBtn" aria-label="Avis précédent">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+          <span class="carousel-counter" id="reviewCounter">5 avis vérifiés</span>
+          <button type="button" class="carousel-btn" id="nextReviewBtn" aria-label="Avis suivant">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Callout Banner before Footer -->
+    <section class="section-cta-banner" aria-label="Démarrer un projet">
+      <div class="container">
+        <div class="cta-banner-box" data-reveal>
+          <div class="cta-banner-text">
+            <span class="section-tag tag-light">Prêt à concrétiser votre projet ?</span>
+            <h2>Obtenez votre devis 2D ou 3D personnalisé sous 24h</h2>
+            <p>Indiquez le nombre de niveaux (Plain-pied, R+1, R+2, R+3, R+4) et recevez une proposition claire avec
+              planning de livraison.</p>
+          </div>
+          <div class="cta-banner-action">
+            <button type="button" class="btn btn-cream btn-lg" data-open-modal="devis">
+              Lancer mon projet
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer avec Contact & Réseaux Sociaux -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand & Intro -->
+        <div class="footer-brand">
+          <a href="#top" class="brand brand-light">
+            <span class="brand-mark">
+              <img src="assets/logo-mark.png" alt="Emblème AIDcons" width="46" height="46">
+            </span>
+            <span class="brand-text">
+              <strong class="brand-wordmark">AID<span>cons</span></strong>
+              <small>Étude · Conception · Réalisation</small>
+            </span>
+          </a>
+          <p class="footer-desc">
+            Bureau d'études spécialisé dans le dessin architectural 2D (AutoCAD / Revit) et la visualisation 3D
+            photoréaliste pour particuliers, architectes et promoteurs.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#comment-ca-marche">Comment ça marche</a></li>
+            <li><a href="#tarifs">Tarifs Plans 2D</a></li>
+            <li><a href="#tarifs">Tarifs Rendus 3D</a></li>
+            <li><a href="#temoignages">Avis clients (5)</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M22 16.92V19.92C22 20.48 21.56 20.94 21 20.99C19.86 21.09 18.74 20.95 17.68 20.6C14.79 19.64 12.16 17.99 10 15.83C7.84 13.67 6.19 11.04 5.23 8.15C4.88 7.09 4.74 5.97 4.84 4.83C4.89 4.27 5.35 3.83 5.91 3.83H8.91C9.41 3.83 9.84 4.19 9.91 4.68C10.05 5.66 10.31 6.62 10.69 7.53C10.83 7.87 10.74 8.26 10.48 8.52L9.21 9.79C10.63 12.29 12.71 14.37 15.21 15.79L16.48 14.52C16.74 14.26 17.13 14.17 17.47 14.31C18.38 14.69 19.34 14.95 20.32 15.09C20.81 15.16 21.17 15.59 21.17 16.09Z"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <a href="tel:+221777051220">+221 77 705 12 20</a>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6" />
+                <path d="M3 7L12 13L21 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+              <a href="mailto:aidconsbtp@gmail.com">aidconsbtp@gmail.com</a>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 21C15.5 17.4 19 14.1764 19 10.2C19 6.22355 15.866 3 12 3C8.13401 3 5 6.22355 5 10.2C5 14.1764 8.5 17.4 12 21Z"
+                  stroke="currentColor" stroke-width="1.6" />
+                <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+              <span>Gorom1, Rufisque, Dakar, Sénégal<br><small>Intervention partout au Sénégal &amp; à
+                  distance</small></span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Réseaux Sociaux -->
+        <div class="footer-col">
+          <h4>Réseaux sociaux</h4>
+          <p class="social-intro">Suivez nos derniers rendus 3D et réalisations architecturales :</p>
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn"
+              aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7" />
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+              </svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn"
+              aria-label="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.7" />
+                <path d="M8 11V16M8 8V8.01M12 16V11M12 13C12 11.8954 12.8954 11 14 11C15.1046 11 16 11.8954 16 13V16"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="social-btn"
+              aria-label="Behance">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M4 7H9C10.6569 7 12 8.11929 12 9.5C12 10.8807 10.6569 12 9 12H4V7Z" stroke="currentColor"
+                  stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M4 12H9.5C11.1569 12 12.5 13.1193 12.5 14.5C12.5 15.8807 11.1569 17 9.5 17H4V12Z"
+                  stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                <path
+                  d="M15.5 14H21C21 12.067 19.6569 10.5 18 10.5C16.3431 10.5 15 12.067 15 14C15 15.933 16.3431 17.5 18 17.5C19.2 17.5 20.2 16.8 20.7 15.8"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M16 8H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </a>
+            <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="social-btn"
+              aria-label="Pinterest">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7" />
+                <path
+                  d="M10.5 15.5L9 20.5M10.8 14.5C10.3 13.7 10 12.7 10 11.6C10 9.6 11.4 8 13.3 8C15 8 16.2 9.2 16.2 10.9C16.2 12.9 15 14.5 13.4 14.5C12.6 14.5 11.9 14 11.7 13.4L12.5 10.5"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+          <button type="button" class="btn btn-outline-light btn-sm footer-cta" data-open-modal="devis">
+            Prendre rendez-vous
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 AIDcons — Tous droits réservés.</p>
+        <div class="footer-legal">
+          <a href="#top">Mentions légales</a>
+          <a href="#top">Politique de confidentialité</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Devis Modal -->
+  <div class="modal-backdrop" id="devisModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Fermer la fenêtre">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <div class="modal-brand-row">
+          <img src="assets/logo-mark.png" alt="AIDcons" class="modal-brand-mark" width="36" height="36">
+          <span class="section-tag">Devis gratuit sous 24h</span>
+        </div>
+        <h3 id="modalTitle">Estimez votre projet architectural</h3>
+        <p>Sélectionnez le format et le niveau pour recevoir votre chiffrage détaillé.</p>
+      </div>
+
+      <form id="devisForm" class="devis-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="serviceType">Prestation souhaitée</label>
+            <select id="serviceType" name="serviceType" required>
+              <option value="2d">Plans Techniques 2D</option>
+              <option value="3d">Modélisation &amp; Rendus 3D</option>
+              <option value="pack">Pack Complet 2D + 3D (-12%)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="buildingLevel">Nombre de niveaux</label>
+            <select id="buildingLevel" name="buildingLevel" required>
+              <option value="RDC (Plain-pied)">Plain-pied (RDC)</option>
+              <option value="R+1" selected>R+1 (1 étage)</option>
+              <option value="R+2">R+2 (2 étages)</option>
+              <option value="R+3">R+3 (3 étages)</option>
+              <option value="R+4">R+4 (4 étages)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="estimate-banner" id="estimateBanner">
+          <span>Tarification :</span>
+          <strong id="estimateValue">Sur devis (FCFA)</strong>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="clientName">Nom complet *</label>
+            <input type="text" id="clientName" name="clientName" placeholder="Ex : Aminata Ndiaye" required>
+          </div>
+          <div class="form-group">
+            <label for="clientEmail">Adresse e-mail *</label>
+            <input type="email" id="clientEmail" name="clientEmail" placeholder="vous@exemple.fr" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="projectNotes">Détails du projet (surface, commune, échéance)</label>
+          <textarea id="projectNotes" name="projectNotes" rows="3"
+            placeholder="Ex : Villa R+1 de 175 m² pour dépôt de permis de construire en janvier..."></textarea>
+        </div>
+
+        <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          Envoyer ma demande de devis
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
