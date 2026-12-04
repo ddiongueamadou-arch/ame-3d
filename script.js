@@ -293,7 +293,7 @@
   const buildingLevelSelect = document.getElementById("buildingLevel");
   const estimateValue = document.getElementById("estimateValue");
   const formFeedback = document.getElementById("formFeedback");
-  const DEVIS_RECIPIENT_EMAIL = "ddiongueamadou@gmail.com";
+  const DEVIS_RECIPIENT_EMAIL = "aidconsbtp@gmail.com";
   const DEVIS_ENDPOINT = `https://formsubmit.co/ajax/${DEVIS_RECIPIENT_EMAIL}`;
 
   const priceMatrix = {
