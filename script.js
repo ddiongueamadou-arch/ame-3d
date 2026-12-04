@@ -293,6 +293,8 @@
   const buildingLevelSelect = document.getElementById("buildingLevel");
   const estimateValue = document.getElementById("estimateValue");
   const formFeedback = document.getElementById("formFeedback");
+  const DEVIS_RECIPIENT_EMAIL = "ddiongueamadou@gmail.com";
+  const DEVIS_ENDPOINT = `https://formsubmit.co/ajax/${DEVIS_RECIPIENT_EMAIL}`;
 
   const priceMatrix = {
     "2d": {
@@ -394,35 +396,135 @@
     buildingLevelSelect.addEventListener("change", updateEstimate);
   }
 
+  function setFormFeedback(type, message, mailtoUrl) {
+    if (!formFeedback) return;
+    formFeedback.className = type ? `form-feedback ${type}` : "form-feedback";
+    formFeedback.textContent = "";
+
+    if (!message) return;
+
+    const textNode = document.createElement("span");
+    textNode.textContent = message;
+    formFeedback.appendChild(textNode);
+
+    if (mailtoUrl) {
+      formFeedback.appendChild(document.createElement("br"));
+      const link = document.createElement("a");
+      link.href = mailtoUrl;
+      link.className = "feedback-mail-link";
+      link.textContent = `Envoyer directement à ${DEVIS_RECIPIENT_EMAIL}`;
+      formFeedback.appendChild(link);
+    }
+  }
+
+  function buildDevisMailtoUrl({ name, email, modeLabel, levelLabel, estimateLabel, notes }) {
+    const subject = `Demande de devis (${modeLabel} - ${levelLabel}) - ${name}`;
+    const bodyLines = [
+      `Nom complet : ${name}`,
+      `E-mail client : ${email}`,
+      `Prestation : ${modeLabel}`,
+      `Nombre de niveaux : ${levelLabel}`,
+      `Tarification : ${estimateLabel}`,
+      `Détails du projet : ${notes || "Non précisé"}`
+    ];
+    return `mailto:${DEVIS_RECIPIENT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+  }
+
   if (devisForm) {
-    devisForm.addEventListener("submit", (e) => {
+    devisForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const nameInput = document.getElementById("clientName");
       const emailInput = document.getElementById("clientEmail");
+      const notesInput = document.getElementById("projectNotes");
+      const submitBtn = devisForm.querySelector('button[type="submit"]');
+
       const name = nameInput ? nameInput.value.trim() : "";
       const email = emailInput ? emailInput.value.trim() : "";
+      const notes = notesInput ? notesInput.value.trim() : "";
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (!name || !emailPattern.test(email)) {
-        if (formFeedback) {
-          formFeedback.className = "form-feedback is-error";
-          formFeedback.textContent =
-            "Veuillez renseigner votre nom complet et une adresse e-mail valide.";
-        }
+        setFormFeedback(
+          "is-error",
+          "Veuillez renseigner votre nom complet et une adresse e-mail valide."
+        );
         return;
       }
 
       const modeLabel =
         serviceTypeSelect.options[serviceTypeSelect.selectedIndex].text;
       const levelLabel = buildingLevelSelect.value;
+      const estimateLabel = estimateValue ? estimateValue.textContent.trim() : "Sur devis";
+      const mailtoUrl = buildDevisMailtoUrl({
+        name,
+        email,
+        modeLabel,
+        levelLabel,
+        estimateLabel,
+        notes
+      });
 
-      if (formFeedback) {
-        formFeedback.className = "form-feedback is-success";
-        formFeedback.textContent = `Merci ${name} ! Votre demande (${modeLabel} — ${levelLabel}) a bien été enregistrée. Nous vous répondons sous 24h à ${email}.`;
+      if (window.location.protocol === "file:") {
+        setFormFeedback(
+          "is-error",
+          "L'envoi automatique nécessite un site hébergé (HTTP/HTTPS). Cliquez ci-dessous pour envoyer votre devis par e-mail :",
+          mailtoUrl
+        );
+        return;
       }
 
-      devisForm.reset();
-      updateEstimate();
+      const originalBtnText = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Envoi en cours...";
+      }
+      setFormFeedback("", "");
+
+      try {
+        const response = await fetch(DEVIS_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            Prestation: modeLabel,
+            "Nombre de niveaux": levelLabel,
+            Tarification: estimateLabel,
+            "Nom complet": name,
+            email,
+            "Détails du projet": notes || "Non précisé",
+            _subject: `Nouvelle demande de devis (${modeLabel} — ${levelLabel}) - ${name}`,
+            _replyto: email,
+            _template: "table",
+            _captcha: "false"
+          })
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.success === false || data.success === "false") {
+          throw new Error(data.message || "Erreur lors de l'envoi du formulaire.");
+        }
+
+        setFormFeedback(
+          "is-success",
+          `Merci ${name} ! Votre demande (${modeLabel} — ${levelLabel}) a bien été envoyée. Nous vous répondons sous 24h à ${email}.`
+        );
+
+        devisForm.reset();
+        updateEstimate();
+      } catch (_err) {
+        setFormFeedback(
+          "is-error",
+          "L'envoi automatique n'a pas pu aboutir pour le moment. Vous pouvez envoyer votre demande directement ci-dessous :",
+          mailtoUrl
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
     });
   }
 

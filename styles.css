@@ -131,6 +131,12 @@ ul {
   transform: translateY(1px);
 }
 
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .btn-sm {
   padding: 9px 18px;
   font-size: 0.875rem;
@@ -1740,6 +1746,14 @@ ul {
   background-color: #edf4ea;
   color: #2f5b28;
   border: 1px solid #c3dbc0;
+}
+
+.feedback-mail-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 600;
+  text-decoration: underline;
+  color: inherit;
 }
 
 /* Scroll Reveal */
