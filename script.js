@@ -496,14 +496,24 @@
             "Détails du projet": notes || "Non précisé",
             _subject: `Nouvelle demande de devis (${modeLabel} — ${levelLabel}) - ${name}`,
             _replyto: email,
+            _url: window.location.href,
             _template: "table",
             _captcha: "false"
           })
         });
 
         const data = await response.json().catch(() => ({}));
+        const messageText = typeof data.message === "string" ? data.message : "";
+        if (/activat/i.test(messageText)) {
+          setFormFeedback(
+            "is-error",
+            `Activation requise : FormSubmit vient d'envoyer un lien de confirmation à ${DEVIS_RECIPIENT_EMAIL} (vérifiez aussi les spams). Cliquez dessus puis renvoyez le formulaire.`
+          );
+          return;
+        }
+
         if (!response.ok || data.success === false || data.success === "false") {
-          throw new Error(data.message || "Erreur lors de l'envoi du formulaire.");
+          throw new Error(messageText || "Erreur lors de l'envoi du formulaire.");
         }
 
         setFormFeedback(
